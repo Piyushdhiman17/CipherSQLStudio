@@ -1,0 +1,200 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: $gradient-primary;
+  backdrop-filter: blur(10px);
+  box-shadow: $shadow-lg;
+  z-index: 1000;
+  
+  &__container {
+    @include container;
+    @include flex-between;
+    height: 65px;
+    
+    @include tablet {
+      height: 75px;
+    }
+  }
+  
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    font-size: $font-size-lg;
+    transition: transform $transition-base;
+    
+    @include tablet {
+      font-size: $font-size-xl;
+    }
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+  
+  &__logo-icon {
+    font-size: $font-size-2xl;
+    
+    @include tablet {
+      font-size: $font-size-3xl;
+    }
+  }
+  
+  &__logo-text {
+    display: none;
+    
+    @include mobile-large {
+      display: block;
+      letter-spacing: -0.5px;
+    }
+  }
+  
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+  }
+  
+  &__nav-link {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    font-size: $font-size-sm;
+    padding: $spacing-xs $spacing-md;
+    border-radius: $radius-xl;
+    transition: all $transition-base;
+    background: rgba(255, 255, 255, 0.1);
+    
+    @include tablet {
+      font-size: $font-size-base;
+    }
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__user {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-xl;
+    cursor: pointer;
+    transition: all $transition-base;
+    background: rgba(255, 255, 255, 0.1);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  &__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: $gradient-accent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: $font-size-base;
+    box-shadow: $shadow-md;
+  }
+
+  &__username {
+    color: white;
+    font-weight: 600;
+    font-size: $font-size-sm;
+    display: none;
+
+    @include mobile-large {
+      display: block;
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: white;
+    border-radius: $radius-md;
+    box-shadow: $shadow-xl;
+    min-width: 220px;
+    overflow: hidden;
+    animation: slideDown 0.2s ease-out;
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  &__dropdown-item {
+    padding: $spacing-sm $spacing-md;
+    cursor: pointer;
+    transition: background $transition-base;
+
+    &:hover {
+      background: $light-bg;
+    }
+  }
+
+  &__dropdown-info {
+    cursor: default;
+    &:hover {
+      background: transparent;
+    }
+  }
+
+  &__dropdown-name {
+    font-weight: 600;
+    color: $text-primary;
+    font-size: $font-size-sm;
+  }
+
+  &__dropdown-email {
+    color: $text-secondary;
+    font-size: $font-size-xs;
+    margin-top: 2px;
+  }
+
+  &__dropdown-divider {
+    height: 1px;
+    background: $border-color;
+  }
+
+  &__dropdown-logout {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    color: $danger-color;
+    font-weight: 600;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-size: $font-size-sm;
+
+    &:hover {
+      background: $error-bg;
+    }
+  }
+}

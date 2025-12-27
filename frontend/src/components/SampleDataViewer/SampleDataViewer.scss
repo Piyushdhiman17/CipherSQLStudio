@@ -1,0 +1,157 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.sample-data-viewer {
+  height: 100%;
+  overflow-y: auto;
+  
+  &__heading {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    margin-bottom: $spacing-md;
+    color: $text-primary;
+    padding-bottom: $spacing-sm;
+    border-bottom: 2px solid $border-color;
+    
+    @include tablet {
+      font-size: $font-size-xl;
+    }
+  }
+  
+  &__table-info {
+    margin-bottom: $spacing-md;
+  }
+  
+  &__table-name {
+    font-size: $font-size-base;
+    font-weight: 600;
+    color: $primary-color;
+    margin-bottom: $spacing-sm;
+    font-family: monospace;
+    
+    @include tablet {
+      font-size: $font-size-lg;
+    }
+  }
+  
+  &__schema {
+    h4 {
+      font-size: $font-size-sm;
+      font-weight: 600;
+      margin-bottom: $spacing-xs;
+      color: $text-primary;
+      
+      @include tablet {
+        font-size: $font-size-base;
+      }
+    }
+  }
+  
+  &__schema-list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+  }
+  
+  &__schema-item {
+    display: flex;
+    justify-content: space-between;
+    padding: $spacing-xs $spacing-sm;
+    background-color: $light-bg;
+    border-radius: $radius-sm;
+    font-family: monospace;
+    font-size: $font-size-xs;
+    
+    @include tablet {
+      font-size: $font-size-sm;
+    }
+  }
+  
+  &__column {
+    color: $text-primary;
+    font-weight: 600;
+  }
+  
+  &__type {
+    color: $text-secondary;
+  }
+  
+  &__data {
+    h4 {
+      font-size: $font-size-sm;
+      font-weight: 600;
+      margin-bottom: $spacing-sm;
+      color: $text-primary;
+      
+      @include tablet {
+        font-size: $font-size-base;
+      }
+    }
+  }
+  
+  &__table-wrapper {
+    overflow-x: auto;
+    border-radius: $radius-md;
+    border: 1px solid $border-color;
+    margin-bottom: $spacing-sm;
+  }
+  
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-xs;
+    
+    @include tablet {
+      font-size: $font-size-sm;
+    }
+    
+    thead {
+      background-color: $dark-bg;
+      color: white;
+      
+      th {
+        padding: $spacing-xs $spacing-sm;
+        text-align: left;
+        font-weight: 600;
+        white-space: nowrap;
+        
+        @include tablet {
+          padding: $spacing-sm;
+        }
+      }
+    }
+    
+    tbody {
+      tr {
+        border-bottom: 1px solid $border-color;
+        
+        &:hover {
+          background-color: $light-bg;
+        }
+        
+        &:last-child {
+          border-bottom: none;
+        }
+      }
+      
+      td {
+        padding: $spacing-xs $spacing-sm;
+        white-space: nowrap;
+        
+        @include tablet {
+          padding: $spacing-sm;
+        }
+      }
+    }
+  }
+  
+  &__more {
+    font-size: $font-size-xs;
+    color: $text-light;
+    text-align: center;
+    
+    @include tablet {
+      font-size: $font-size-sm;
+    }
+  }
+}

@@ -1,0 +1,137 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.hint-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  @include flex-center;
+  padding: $spacing-md;
+  
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+  }
+  
+  &__content {
+    position: relative;
+    background: white;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+    width: 100%;
+    max-width: 500px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  &__header {
+    @include flex-between;
+    padding: $spacing-md;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0;
+    
+    @include tablet {
+      font-size: $font-size-xl;
+    }
+  }
+  
+  &__close {
+    background: none;
+    border: none;
+    font-size: $font-size-2xl;
+    color: $text-secondary;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    @include flex-center;
+    border-radius: $radius-md;
+    transition: all $transition-base;
+    
+    &:hover {
+      background-color: $light-bg;
+      color: $text-primary;
+    }
+  }
+  
+  &__body {
+    padding: $spacing-md;
+    overflow-y: auto;
+    flex: 1;
+    
+    @include tablet {
+      padding: $spacing-lg;
+    }
+  }
+  
+  &__loading {
+    @include flex-center;
+    flex-direction: column;
+    gap: $spacing-sm;
+    min-height: 150px;
+  }
+  
+  &__spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid $border-color;
+    border-top-color: $primary-color;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  &__hint {
+    font-size: $font-size-sm;
+    line-height: 1.7;
+    color: $text-primary;
+    white-space: pre-wrap;
+    
+    @include tablet {
+      font-size: $font-size-base;
+    }
+  }
+  
+  &__footer {
+    padding: $spacing-md;
+    border-top: 1px solid $border-color;
+  }
+  
+  &__btn {
+    @include button-base;
+    background-color: $primary-color;
+    color: white;
+    width: 100%;
+    padding: $spacing-sm;
+    font-size: $font-size-base;
+    
+    &:hover {
+      background-color: $primary-hover;
+    }
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,132 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.assignment-card {
+  @include card;
+  cursor: pointer;
+  transition: all $transition-base;
+  border: 2px solid transparent;
+  background: white;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: $gradient-primary;
+    transform: scaleX(0);
+    transition: transform $transition-base;
+  }
+  
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $shadow-xl;
+    border-color: $primary-color;
+
+    &::before {
+      transform: scaleX(1);
+    }
+  }
+  
+  &:active {
+    transform: translateY(-3px);
+  }
+  
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+  }
+  
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: $text-primary;
+    margin: 0;
+    
+    @include tablet {
+      font-size: $font-size-2xl;
+    }
+  }
+  
+  &__difficulty {
+    padding: 6px 14px;
+    border-radius: $radius-xl;
+    font-size: $font-size-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    
+    @include tablet {
+      font-size: $font-size-sm;
+    }
+    
+    &--easy {
+      background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%);
+      color: #22543d;
+    }
+    
+    &--medium {
+      background: linear-gradient(135deg, #feebc8 0%, #fbd38d 100%);
+      color: #7c2d12;
+    }
+    
+    &--hard {
+      background: linear-gradient(135deg, #fed7d7 0%, #fc8181 100%);
+      color: #742a2a;
+    }
+  }
+  
+  &__description {
+    color: $text-secondary;
+    font-size: $font-size-base;
+    margin-bottom: $spacing-lg;
+    line-height: 1.6;
+    
+    @include tablet {
+      font-size: $font-size-lg;
+    }
+  }
+  
+  &__btn {
+    @include button-base;
+    background: $gradient-primary;
+    color: white;
+    width: 100%;
+    font-weight: 600;
+    padding: $spacing-sm $spacing-md;
+    box-shadow: $shadow-md;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: $shadow-lg;
+    }
+    padding: $spacing-sm;
+    font-size: $font-size-sm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-xs;
+    
+    @include tablet {
+      font-size: $font-size-base;
+    }
+    
+    &:hover {
+      background-color: $primary-hover;
+    }
+  }
+  
+  &__arrow {
+    transition: transform $transition-base;
+  }
+  
+  &:hover &__arrow {
+    transform: translateX(4px);
+  }
+}

@@ -1,0 +1,61 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.question-panel {
+  height: 100%;
+  overflow-y: auto;
+  
+  &__heading {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    margin-bottom: $spacing-md;
+    color: $text-primary;
+    padding-bottom: $spacing-sm;
+    border-bottom: 2px solid $border-color;
+    
+    @include tablet {
+      font-size: $font-size-xl;
+    }
+  }
+  
+  &__content {
+    margin-bottom: $spacing-md;
+  }
+  
+  &__question {
+    font-size: $font-size-sm;
+    line-height: 1.7;
+    color: $text-primary;
+    
+    @include tablet {
+      font-size: $font-size-base;
+    }
+  }
+  
+  &__hints {
+    background-color: lighten($warning-bg, 5%);
+    padding: $spacing-md;
+    border-radius: $radius-md;
+    border-left: 4px solid $warning-color;
+    
+    h3 {
+      font-size: $font-size-base;
+      margin-bottom: $spacing-sm;
+      color: darken($warning-color, 20%);
+    }
+    
+    ul {
+      margin-left: $spacing-md;
+      
+      li {
+        font-size: $font-size-sm;
+        color: $text-secondary;
+        margin-bottom: $spacing-xs;
+        
+        @include tablet {
+          font-size: $font-size-base;
+        }
+      }
+    }
+  }
+}

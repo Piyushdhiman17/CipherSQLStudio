@@ -1,0 +1,102 @@
+// Mobile-first responsive mixins
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'mobile' {
+    @media (min-width: $mobile-small) {
+      @content;
+    }
+  } @else if $breakpoint == 'mobile-large' {
+    @media (min-width: $mobile-large) {
+      @content;
+    }
+  } @else if $breakpoint == 'tablet' {
+    @media (min-width: $tablet) {
+      @content;
+    }
+  } @else if $breakpoint == 'desktop' {
+    @media (min-width: $desktop) {
+      @content;
+    }
+  }
+}
+
+@mixin mobile-small {
+  @media (min-width: $mobile-small) {
+    @content;
+  }
+}
+
+@mixin mobile-large {
+  @media (min-width: $mobile-large) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $desktop) {
+    @content;
+  }
+}
+
+// Flexbox mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Button mixin
+@mixin button-base {
+  padding: $spacing-xs $spacing-sm;
+  border: none;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all $transition-base;
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Card mixin
+@mixin card {
+  background: white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  padding: $spacing-md;
+}
+
+// Container mixin
+@mixin container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 $spacing-sm;
+  
+  @include mobile-large {
+    padding: 0 $spacing-md;
+  }
+  
+  @include tablet {
+    max-width: 1200px;
+    padding: 0 $spacing-lg;
+  }
+  
+  @include desktop {
+    max-width: 1400px;
+  }
+}

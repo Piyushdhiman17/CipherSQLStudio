@@ -1,0 +1,152 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.assignment-list {
+  min-height: calc(100vh - 65px);
+  padding: $spacing-xl 0;
+  
+  @include tablet {
+    padding: $spacing-2xl 0;
+  }
+  
+  &__container {
+    @include container;
+  }
+  
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+    position: relative;
+    
+    @include tablet {
+      margin-bottom: $spacing-2xl;
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: $gradient-primary;
+      margin: $spacing-md auto 0;
+      border-radius: $radius-xl;
+    }
+  }
+  
+  &__title {
+    font-size: $font-size-3xl;
+    font-weight: 800;
+    background: $gradient-primary;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: $spacing-sm;
+    letter-spacing: -1px;
+    
+    @include tablet {
+      font-size: 3rem;
+    }
+  }
+  
+  &__subtitle {
+    font-size: $font-size-base;
+    color: $text-secondary;
+    font-weight: 500;
+    
+    @include tablet {
+      font-size: $font-size-lg;
+    }
+  }
+  
+  &__filters {
+    display: flex;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-xl;
+    flex-wrap: wrap;
+    justify-content: center;
+    
+    @include tablet {
+      gap: $spacing-md;
+    }
+  }
+  
+  &__filter-btn {
+    @include button-base;
+    background: white;
+    color: $text-secondary;
+    border: 2px solid $border-color;
+    font-weight: 600;
+    box-shadow: $shadow-sm;
+    border: 2px solid $border-color;
+    min-width: 80px;
+    
+    @include tablet {
+      min-width: 100px;
+      font-size: $font-size-base;
+      padding: $spacing-sm $spacing-md;
+    }
+    
+    &:hover {
+      border-color: $primary-color;
+      color: $primary-color;
+    }
+    
+    &--active {
+      background: $gradient-primary;
+      color: white;
+      border-color: transparent;
+      box-shadow: $shadow-md;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: $shadow-lg;
+      }
+    }
+  }
+  
+  &__error {
+    @include card;
+    background: linear-gradient(135deg, #fed7d7 0%, #fc8181 100%);
+    text-align: center;
+    margin-bottom: $spacing-lg;
+    
+    p {
+      color: #742a2a;
+      margin-bottom: $spacing-sm;
+      font-weight: 600;
+    }
+  }
+  
+  &__retry-btn {
+    @include button-base;
+    background: $gradient-accent;
+    color: white;
+    box-shadow: $shadow-md;
+    
+    &:hover {
+      background-color: darken($danger-color, 10%);
+    }
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+    
+    @include mobile-large {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include tablet {
+      grid-template-columns: repeat(3, 1fr);
+      gap: $spacing-lg;
+    }
+  }
+  
+  &__empty {
+    @include card;
+    text-align: center;
+    grid-column: 1 / -1;
+    color: $text-secondary;
+  }
+}
